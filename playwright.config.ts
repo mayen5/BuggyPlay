@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Cargar variables de entorno desde .env
+require('dotenv').config();
+
 export default defineConfig({
     testDir: './test',
     /* Run tests in files in parallel */

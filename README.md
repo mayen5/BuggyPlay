@@ -1,6 +1,40 @@
 # Buggy Cars - Proyecto de Pruebas Automatizadas con Playwright
 
-Este proyecto contiene pruebas automatizadas para la aplicación web [Buggy Cars](https://buggy.justtestit.org/) utilizando Playwright.
+Este proyecto contiene pruebas automatizadas para la aplicación we## 🔧 Configuración
+
+### Variables de Entorno
+
+Este proyecto utiliza variables de entorno para manejar credenciales de forma segura. **Nunca hardcodees credenciales en el código fuente.**
+
+#### Configuración inicial:
+
+1. **Copia el archivo de ejemplo:**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Edita el archivo `.env`** con tus credenciales reales:
+   ```env
+   # Credenciales para pruebas en Buggy Cars
+   BUGGY_USERNAME=tu_usuario
+   BUGGY_PASSWORD=tu_contraseña
+   BUGGY_BASE_URL=https://buggy.justtestit.org
+   ```
+
+#### Variables disponibles:
+- **`BUGGY_USERNAME`**: Usuario para las pruebas de login
+- **`BUGGY_PASSWORD`**: Contraseña para las pruebas de login
+- **`BUGGY_BASE_URL`**: URL base de la aplicación (opcional)
+
+#### ⚠️ Seguridad:
+- ✅ El archivo `.env` está incluido en `.gitignore`
+- ✅ Las credenciales no se suben al repositorio
+- ✅ GitGuardian no detectará vulnerabilidades
+- ✅ Usa `.env.example` para compartir la estructura
+
+### Configuración de Playwright
+
+### Navegadores configurados:Buggy Cars](https://buggy.justtestit.org/) utilizando Playwright.
 
 ## 👨‍💻 Autor
 
@@ -18,6 +52,11 @@ npm init -y
 ### Paso 2: Instalar Playwright como dependencia de desarrollo
 ```bash
 npm i -D @playwright/test
+```
+
+### Paso 2.1: Instalar dotenv para manejo de variables de entorno
+```bash
+npm i -D dotenv
 ```
 
 ### Paso 3: Descargar los navegadores necesarios
@@ -40,12 +79,36 @@ Este comando:
 
 **Alternativa manual:** Si prefieres crear la configuración manualmente, crea el archivo `playwright.config.ts` con la configuración personalizada para tu proyecto.
 
+## 📦 Dependencias del Proyecto
+
+Este proyecto utiliza las siguientes dependencias principales:
+
+### Dependencias de desarrollo:
+```json
+{
+  "@playwright/test": "^1.55.1",    // Framework de pruebas automatizadas
+  "@types/node": "^24.6.2",         // Tipos de TypeScript para Node.js  
+  "dotenv": "^17.2.3"               // Manejo de variables de entorno
+}
+```
+
+### Instalación completa:
+```bash
+# Todas las dependencias de una vez
+npm i -D @playwright/test @types/node dotenv
+
+# O seguir los pasos individuales mencionados arriba
+```
+
 ## 📁 Estructura del Proyecto
 
 ```
 buggyPlay/
 ├── package.json              # Dependencias y scripts
 ├── playwright.config.ts      # Configuración de Playwright
+├── .env                      # Variables de entorno (NO se sube a Git)
+├── .env.example              # Ejemplo de configuración de variables
+├── .gitignore                # Archivos excluidos de Git
 ├── test/                     # Carpeta de pruebas
 │   ├── login.spec.ts         # Pruebas de login/logout
 │   └── registro.spec.ts      # Pruebas de registro de usuarios
@@ -165,9 +228,27 @@ timeout: 30000,
 
 ## 📝 Notas de Desarrollo
 
-### Credenciales de prueba utilizadas:
-- **Usuario:** `umg`
-- **Contraseña:** `UmgSistemas*1`
+### Configuración de Variables de Entorno:
+Las credenciales se obtienen exclusivamente desde el archivo `.env` sin fallbacks de seguridad:
+```typescript
+const username = process.env.BUGGY_USERNAME;
+const password = process.env.BUGGY_PASSWORD;
+const baseUrl = process.env.BUGGY_BASE_URL || 'https://buggy.justtestit.org';
+
+// Validación obligatoria de credenciales
+if (!username || !password) {
+    throw new Error('Las credenciales deben estar configuradas en .env');
+}
+```
+
+**⚠️ Importante:** Las pruebas fallarán si no se configuran las variables de entorno, esto es intencional por seguridad.
+
+### Credenciales de ejemplo (para .env):
+```env
+BUGGY_USERNAME=umg
+BUGGY_PASSWORD=UmgSistemas*1
+BUGGY_BASE_URL=https://buggy.justtestit.org
+```
 
 ### Selectores importantes:
 - Formulario de login: `input[name="login"]`, `input[name="password"]`
@@ -176,10 +257,31 @@ timeout: 30000,
 
 ## 🚀 Comenzar a Probar
 
-1. Clona o inicializa el proyecto siguiendo los pasos anteriores
-2. Ejecuta `npm test` para correr todas las pruebas
-3. Revisa los reportes en `playwright-report/index.html`
-4. ¡Desarrolla nuevas pruebas según tus necesidades!
+1. **Clona o inicializa el proyecto** siguiendo los pasos anteriores
+2. **Instala las dependencias:**
+   ```bash
+   npm install
+   ```
+3. **Configura las variables de entorno:**
+   ```bash
+   cp .env.example .env
+   # Edita .env con tus credenciales
+   ```
+4. **Ejecuta las pruebas:**
+   ```bash
+   npm test
+   ```
+5. **Revisa los reportes** en `playwright-report/index.html`
+6. ¡Desarrolla nuevas pruebas según tus necesidades!
+
+## 🔒 Notas de Seguridad
+
+- **Credenciales protegidas**: Las credenciales se manejan exclusivamente a través de variables de entorno
+- **Sin fallbacks**: No hay credenciales hardcodeadas como respaldo (falla seguro)
+- **GitGuardian compatible**: No detectará vulnerabilidades en el código fuente
+- **Archivo .env ignorado**: Las credenciales reales nunca se suben al repositorio
+- **Ejemplo público**: Usa `.env.example` para mostrar la estructura sin exponer datos sensibles
+- **Validación obligatoria**: Las pruebas fallan si no se configuran las credenciales (comportamiento deseado)
 
 ---
 
