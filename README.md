@@ -1,40 +1,6 @@
 # Buggy Cars - Proyecto de Pruebas Automatizadas con Playwright
 
-Este proyecto contiene pruebas automatizadas para la aplicación we## 🔧 Configuración
-
-### Variables de Entorno
-
-Este proyecto utiliza variables de entorno para manejar credenciales de forma segura. **Nunca hardcodees credenciales en el código fuente.**
-
-#### Configuración inicial:
-
-1. **Copia el archivo de ejemplo:**
-   ```bash
-   cp .env.example .env
-   ```
-
-2. **Edita el archivo `.env`** con tus credenciales reales:
-   ```env
-   # Credenciales para pruebas en Buggy Cars
-   BUGGY_USERNAME=tu_usuario
-   BUGGY_PASSWORD=tu_contraseña
-   BUGGY_BASE_URL=https://buggy.justtestit.org
-   ```
-
-#### Variables disponibles:
-- **`BUGGY_USERNAME`**: Usuario para las pruebas de login
-- **`BUGGY_PASSWORD`**: Contraseña para las pruebas de login
-- **`BUGGY_BASE_URL`**: URL base de la aplicación (opcional)
-
-#### ⚠️ Seguridad:
-- ✅ El archivo `.env` está incluido en `.gitignore`
-- ✅ Las credenciales no se suben al repositorio
-- ✅ GitGuardian no detectará vulnerabilidades
-- ✅ Usa `.env.example` para compartir la estructura
-
-### Configuración de Playwright
-
-### Navegadores configurados:Buggy Cars](https://buggy.justtestit.org/) utilizando Playwright.
+Este proyecto contiene pruebas automatizadas para la aplicación web [Buggy Cars](https://buggy.justtestit.org/) utilizando Playwright.
 
 ## 👨‍💻 Autor
 
@@ -226,9 +192,33 @@ video: 'on-first-retry',
 timeout: 30000,
 ```
 
-## 📝 Notas de Desarrollo
+## 📝 Configuración de Variables de Entorno
 
-### Configuración de Variables de Entorno:
+Este proyecto utiliza variables de entorno para manejar credenciales de forma segura. **Nunca hardcodees credenciales en el código fuente.**
+
+### Configuración inicial:
+
+1. **Copia el archivo de ejemplo:**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Edita el archivo `.env`** con tus credenciales reales:
+   ```env
+   # Credenciales para pruebas en Buggy Cars
+   BUGGY_USERNAME=tu_usuario_aqui
+   BUGGY_PASSWORD=tu_contraseña_aqui
+   BUGGY_BASE_URL=https://buggy.justtestit.org
+   ```
+
+   **⚠️ Importante:** Reemplaza `tu_usuario_aqui` y `tu_contraseña_aqui` con tus credenciales reales válidas para Buggy Cars.
+
+### Variables disponibles:
+- **`BUGGY_USERNAME`**: Usuario para las pruebas de login
+- **`BUGGY_PASSWORD`**: Contraseña para las pruebas de login  
+- **`BUGGY_BASE_URL`**: URL base de la aplicación (opcional)
+
+### Implementación en el código:
 Las credenciales se obtienen exclusivamente desde el archivo `.env` sin fallbacks de seguridad:
 ```typescript
 const username = process.env.BUGGY_USERNAME;
@@ -243,12 +233,7 @@ if (!username || !password) {
 
 **⚠️ Importante:** Las pruebas fallarán si no se configuran las variables de entorno, esto es intencional por seguridad.
 
-### Credenciales de ejemplo (para .env):
-```env
-BUGGY_USERNAME=umg
-BUGGY_PASSWORD=UmgSistemas*1
-BUGGY_BASE_URL=https://buggy.justtestit.org
-```
+## 📝 Notas de Desarrollo
 
 ### Selectores importantes:
 - Formulario de login: `input[name="login"]`, `input[name="password"]`
@@ -262,7 +247,7 @@ BUGGY_BASE_URL=https://buggy.justtestit.org
    ```bash
    npm install
    ```
-3. **Configura las variables de entorno:**
+3. **Configura las variables de entorno** (ver sección "Configuración de Variables de Entorno"):
    ```bash
    cp .env.example .env
    # Edita .env con tus credenciales
@@ -276,7 +261,7 @@ BUGGY_BASE_URL=https://buggy.justtestit.org
 
 ## 🔒 Notas de Seguridad
 
-- **Credenciales protegidas**: Las credenciales se manejan exclusivamente a través de variables de entorno
+- **Credenciales protegidas**: Las credenciales se manejan exclusivamente a través de variables de entorno (ver sección "Configuración de Variables de Entorno")
 - **Sin fallbacks**: No hay credenciales hardcodeadas como respaldo (falla seguro)
 - **GitGuardian compatible**: No detectará vulnerabilidades en el código fuente
 - **Archivo .env ignorado**: Las credenciales reales nunca se suben al repositorio
