@@ -1,0 +1,32 @@
+{
+  "name": "buggyplay",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "test:login": "npx playwright test login.spec.ts",
+    "test:login:headed": "npx playwright test login.spec.ts --headed",
+    "test:registro": "npx playwright test registro.spec.ts",
+    "test:registro:headed": "npx playwright test registro.spec.ts --headed",
+    "test:chrome": "npx playwright test --project=chromium",
+    "test:firefox": "npx playwright test --project=firefox",
+    "test:safari": "npx playwright test --project=webkit",
+    "test:login:chrome": "npx playwright test login.spec.ts --project=chromium",
+    "test:login:firefox": "npx playwright test login.spec.ts --project=firefox",
+    "test:login:safari": "npx playwright test login.spec.ts --project=webkit",
+    "test:registro:chrome": "npx playwright test registro.spec.ts --project=chromium",
+    "test:registro:firefox": "npx playwright test registro.spec.ts --project=firefox",
+    "test:registro:safari": "npx playwright test registro.spec.ts --project=webkit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.55.1",
+    "@types/node": "^24.6.2"
+  }
+}
